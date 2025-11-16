@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment - MFES</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-hospital"></i>
+                <span>MFES</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="hospitals.html">Empanelled Hospitals</a></li>
+                <li><a href="appointment.html" class="active">Book Appointment</a></li>
+                <li><a href="hospital-lists.html">Hospital Lists</a></li>
+                <li><a href="index.html#schemes">Health Schemes</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+                <li id="loginMenuItem">
+                    <button class="login-btn-nav" onclick="openLoginModal()">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                </li>
+                <li id="userMenuItem" style="display: none;">
+                    <div class="user-info">
+                        <i class="fas fa-user"></i>
+                        <span id="userEmail"></span>
+                        <button class="logout-btn" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeLoginModal()">&times;</span>
+            <div class="login-container">
+                <div class="login-header">
+                    <i class="fas fa-user-circle"></i>
+                    <h2>Login</h2>
+                    <p>Please login to book appointments</p>
+                </div>
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="loginEmail">
+                            <i class="fas fa-envelope"></i> Email Address
+                        </label>
+                        <input type="email" id="loginEmail" name="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">
+                            <i class="fas fa-lock"></i> Password
+                        </label>
+                        <input type="password" id="loginPassword" name="password" placeholder="Enter your password" required>
+                    </div>
+                    <div id="loginError" class="error-message" style="display: none;"></div>
+                    <button type="submit" class="login-submit-btn">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                </form>
+                <div class="login-footer">
+                    <p>Demo Credentials:</p>
+                    <p><strong>Email:</strong> team8seproject@gmail.com</p>
+                    <p><strong>Password:</strong> saurabh@team8</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="appointment-section">
+        <div class="container">
+            <div class="appointment-header">
+                <h1 class="page-title">Book Appointment</h1>
+                <p class="page-subtitle">Schedule your appointment with empanelled hospitals</p>
+            </div>
+
+            <div id="loginRequiredMessage" class="login-required-box">
+                <i class="fas fa-lock"></i>
+                <h3>Login Required</h3>
+                <p>Please login to book appointments</p>
+                <button class="btn-primary" onclick="openLoginModal()">
+                    <i class="fas fa-sign-in-alt"></i> Login Now
+                </button>
+            </div>
+
+            <div id="appointmentFormContainer" class="appointment-form-container" style="display: none;">
+                <form id="appointmentForm" class="appointment-form" onsubmit="submitAppointment(event)">
+                    <div class="form-section">
+                        <h3><i class="fas fa-user"></i> Patient Information</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="patientName">Full Name <span class="required">*</span></label>
+                                <input type="text" id="patientName" name="patientName" placeholder="Enter your full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="patientAge">Age <span class="required">*</span></label>
+                                <input type="number" id="patientAge" name="patientAge" placeholder="Enter your age" min="1" max="120" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="patientGender">Gender <span class="required">*</span></label>
+                                <select id="patientGender" name="patientGender" required>
+                                    <option value="">Select Gender</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="patientPhone">Phone Number <span class="required">*</span></label>
+                                <input type="tel" id="patientPhone" name="patientPhone" placeholder="Enter your phone number" pattern="[0-9]{10}" required>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="patientAddress">Address</label>
+                                <textarea id="patientAddress" name="patientAddress" placeholder="Enter your address" rows="3"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3><i class="fas fa-hospital"></i> Hospital & Department</h3>
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label for="hospitalName">Select Hospital <span class="required">*</span></label>
+                                <select id="hospitalName" name="hospitalName" required onchange="loadHospitalDepartments()">
+                                    <option value="">Select Hospital</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="department">Department <span class="required">*</span></label>
+                                <select id="department" name="department" required>
+                                    <option value="">Select Department</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="specialty">Specialty</label>
+                                <select id="specialty" name="specialty">
+                                    <option value="">Select Specialty</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3><i class="fas fa-calendar-alt"></i> Appointment Details</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="appointmentDate">Preferred Date <span class="required">*</span></label>
+                                <input type="date" id="appointmentDate" name="appointmentDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="appointmentTime">Preferred Time <span class="required">*</span></label>
+                                <select id="appointmentTime" name="appointmentTime" required>
+                                    <option value="">Select Time</option>
+                                    <option value="09:00">09:00 AM</option>
+                                    <option value="09:30">09:30 AM</option>
+                                    <option value="10:00">10:00 AM</option>
+                                    <option value="10:30">10:30 AM</option>
+                                    <option value="11:00">11:00 AM</option>
+                                    <option value="11:30">11:30 AM</option>
+                                    <option value="12:00">12:00 PM</option>
+                                    <option value="12:30">12:30 PM</option>
+                                    <option value="14:00">02:00 PM</option>
+                                    <option value="14:30">02:30 PM</option>
+                                    <option value="15:00">03:00 PM</option>
+                                    <option value="15:30">03:30 PM</option>
+                                    <option value="16:00">04:00 PM</option>
+                                    <option value="16:30">04:30 PM</option>
+                                    <option value="17:00">05:00 PM</option>
+                                </select>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="healthScheme">Health Scheme</label>
+                                <select id="healthScheme" name="healthScheme">
+                                    <option value="">None</option>
+                                    <option value="Ayushman Bharat">Ayushman Bharat</option>
+                                    <option value="CGHS">CGHS</option>
+                                    <option value="ESI">ESI</option>
+                                    <option value="ECHS">ECHS</option>
+                                    <option value="State Scheme">State Scheme</option>
+                                    <option value="RSBY">RSBY</option>
+                                </select>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="symptoms">Symptoms / Reason for Visit</label>
+                                <textarea id="symptoms" name="symptoms" placeholder="Describe your symptoms or reason for visit" rows="4"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3><i class="fas fa-phone-alt"></i> Emergency Contact</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="emergencyName">Contact Name</label>
+                                <input type="text" id="emergencyName" name="emergencyName" placeholder="Emergency contact name">
+                            </div>
+                            <div class="form-group">
+                                <label for="emergencyPhone">Contact Phone</label>
+                                <input type="tel" id="emergencyPhone" name="emergencyPhone" placeholder="Emergency contact number">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="submit-appointment-btn">
+                            <i class="fas fa-calendar-check"></i> Book Appointment
+                        </button>
+                        <button type="reset" class="reset-btn">
+                            <i class="fas fa-redo"></i> Reset Form
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <div id="successModal" class="modal">
+        <div class="modal-content modal-success">
+            <div class="success-content">
+                <i class="fas fa-check-circle"></i>
+                <h2>Appointment Booked Successfully!</h2>
+                <div id="appointmentDetails" class="appointment-details"></div>
+                <div class="modal-actions">
+                    <button class="btn-primary" onclick="closeSuccessModal()">Close</button>
+                    <button class="btn-secondary" onclick="printAppointment()">
+                        <i class="fas fa-print"></i> Print
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="hospitals.js"></script>
+    <script src="auth.js"></script>
+    <script src="appointment.js"></script>
+    <script>
+        // Additional check after all scripts load
+        window.addEventListener('load', function() {
+            console.log('Window loaded - Final check');
+            if (window.checkLoginStatus) {
+                window.checkLoginStatus();
+            }
+            // One more check after a delay
+            setTimeout(function() {
+                if (window.checkLoginStatus) {
+                    window.checkLoginStatus();
+                }
+            }, 200);
+        });
+    </script>
+</body>
+</html>

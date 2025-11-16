@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - MFES</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-hospital"></i>
+                <span>MFES</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html" class="active">About Us</a></li>
+                <li><a href="hospitals.html">Empanelled Hospitals</a></li>
+                <li><a href="appointment.html">Book Appointment</a></li>
+                <li><a href="hospital-lists.html">Hospital Lists</a></li>
+                <li><a href="index.html#schemes">Health Schemes</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+                <li id="loginMenuItem">
+                    <button class="login-btn-nav" onclick="openLoginModal()">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                </li>
+                <li id="userMenuItem" style="display: none;">
+                    <div class="user-info">
+                        <i class="fas fa-user"></i>
+                        <span id="userEmail"></span>
+                        <button class="logout-btn" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeLoginModal()">&times;</span>
+            <div class="login-container">
+                <div class="login-header">
+                    <i class="fas fa-user-circle"></i>
+                    <h2>Login</h2>
+                    <p>Please login to book appointments</p>
+                </div>
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="loginEmail">
+                            <i class="fas fa-envelope"></i> Email Address
+                        </label>
+                        <input type="email" id="loginEmail" name="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">
+                            <i class="fas fa-lock"></i> Password
+                        </label>
+                        <input type="password" id="loginPassword" name="password" placeholder="Enter your password" required>
+                    </div>
+                    <div id="loginError" class="error-message" style="display: none;"></div>
+                    <button type="submit" class="login-submit-btn">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                </form>
+                <div class="login-footer">
+                    <p>Demo Credentials:</p>
+                    <p><strong>Email:</strong> team8seproject@gmail.com</p>
+                    <p><strong>Password:</strong> saurabh@team8</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="about-header">
+        <div class="container">
+            <h1 class="page-title">About Us</h1>
+            <p class="page-subtitle">Empowering Healthcare Access Through Technology</p>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Welcome to MFES</h2>
+                    <p class="lead">
+                        MFES (Medical Facilities Empanelment System) is a comprehensive Hospital Empanelment & Appointment System designed to revolutionize healthcare access in India. Our platform connects patients with trusted healthcare providers, simplifies appointment booking, and supports various government health insurance schemes.
+                    </p>
+                    <p>
+                        Established with a vision to make quality healthcare accessible to everyone, we bridge the gap between patients and hospitals through our innovative digital platform. We understand the challenges people face in accessing timely healthcare services, and we're committed to making the process seamless, transparent, and efficient.
+                    </p>
+                </div>
+                <div class="about-image">
+                    <i class="fas fa-hospital-user"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="mission-vision-section">
+        <div class="container">
+            <div class="mv-grid">
+                <div class="mv-card">
+                    <div class="mv-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3>Our Mission</h3>
+                    <p>
+                        To provide seamless, transparent, and accessible healthcare services to all citizens by leveraging technology to connect patients with quality healthcare providers and supporting government health insurance schemes.
+                    </p>
+                </div>
+                <div class="mv-card">
+                    <div class="mv-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3>Our Vision</h3>
+                    <p>
+                        To become India's leading digital healthcare platform that ensures every citizen has easy access to quality healthcare services, regardless of their location or financial status.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services-about-section">
+        <div class="container">
+            <h2 class="section-title">What We Do</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-search-location"></i>
+                    </div>
+                    <h3>Hospital Empanelment</h3>
+                    <p>We maintain a comprehensive directory of empanelled hospitals that meet quality standards and accept various health insurance schemes, making it easy for patients to find the right healthcare provider.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3>Online Appointment Booking</h3>
+                    <p>Our seamless appointment booking system allows patients to schedule appointments with empanelled hospitals from the comfort of their homes, saving time and reducing waiting periods.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-shield-heart"></i>
+                    </div>
+                    <h3>Health Scheme Support</h3>
+                    <p>We support multiple government health insurance schemes including Ayushman Bharat, CGHS, ESI, ECHS, and State Health Schemes, ensuring patients can use their benefits effectively.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-info-circle"></i>
+                    </div>
+                    <h3>Information & Resources</h3>
+                    <p>We provide detailed information about hospitals, specialties, departments, and health schemes, helping patients make informed healthcare decisions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features-section">
+        <div class="container">
+            <h2 class="section-title">Key Features</h2>
+            <div class="features-list">
+                <div class="feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <div class="feature-content">
+                        <h4>Comprehensive Hospital Directory</h4>
+                        <p>Access to 30+ empanelled hospitals across Delhi with detailed information about specialties, departments, and accepted health schemes.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <div class="feature-content">
+                        <h4>Easy Search & Filter</h4>
+                        <p>Search hospitals by name, location, specialty, or filter by health scheme and locality to find the perfect match for your needs.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <div class="feature-content">
+                        <h4>Secure Login System</h4>
+                        <p>Patient data protection with secure login authentication ensuring privacy and safety of personal information.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <div class="feature-content">
+                        <h4>Multi-Scheme Support</h4>
+                        <p>Integration with major government health insurance schemes including PM-JAY, CGHS, ESI, ECHS, and various state schemes.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <div class="feature-content">
+                        <h4>Real-time Availability</h4>
+                        <p>Check appointment availability and book slots in real-time with instant confirmation and appointment details.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <div class="feature-content">
+                        <h4>Mobile Responsive</h4>
+                        <p>Fully responsive design that works seamlessly on desktop, tablet, and mobile devices for access from anywhere.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section">
+        <div class="container">
+            <h2 class="section-title">Our Impact</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">30+</div>
+                    <div class="stat-label">Empanelled Hospitals</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">8+</div>
+                    <div class="stat-label">Health Schemes Supported</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">14+</div>
+                    <div class="stat-label">Medical Specialties</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Platform Availability</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="values-section">
+        <div class="container">
+            <h2 class="section-title">Our Core Values</h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <i class="fas fa-heart"></i>
+                    <h4>Patient-Centric</h4>
+                    <p>Every feature and service is designed with patients' needs and convenience in mind.</p>
+                </div>
+                <div class="value-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h4>Trust & Transparency</h4>
+                    <p>We maintain complete transparency in our operations and build trust through reliable services.</p>
+                </div>
+                <div class="value-card">
+                    <i class="fas fa-handshake"></i>
+                    <h4>Quality Care</h4>
+                    <p>We partner only with certified and quality healthcare providers to ensure the best care.</p>
+                </div>
+                <div class="value-card">
+                    <i class="fas fa-globe"></i>
+                    <h4>Accessibility</h4>
+                    <p>Making quality healthcare accessible to everyone, regardless of background or location.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Contact Information</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <p>123 Healthcare Avenue, Medical District<br>New Delhi - 110001, India</p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <p>+91-11-2345-6789<br>+91-11-2345-6790</p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <p>info@mfes.gov.in<br>support@mfes.gov.in</p>
+                    </div>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="hospitals.html">Empanelled Hospitals</a></li>
+                        <li><a href="appointment.html">Book Appointment</a></li>
+                        <li><a href="hospital-lists.html">Hospital Lists</a></li>
+                        <li><a href="index.html#schemes">Health Schemes</a></li>
+                        <li><a href="index.html#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Patient Guidelines</a></li>
+                        <li><a href="#">Grievance Portal</a></li>
+                        <li><a href="#">Feedback</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Important Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Ministry of Health & Family Welfare</a></li>
+                        <li><a href="#">National Health Authority</a></li>
+                        <li><a href="#">PM-JAY Portal</a></li>
+                        <li><a href="#">CGHS Website</a></li>
+                        <li><a href="#">Health Insurance</a></li>
+                        <li><a href="#">Emergency Helpline</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 MFES - Medical Facilities Empanelment System. All rights reserved.</p>
+                <p class="disclaimer">Designed and developed for seamless healthcare services.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="auth.js"></script>
+</body>
+</html>

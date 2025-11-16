@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Empanelled Hospital Lists - MFES</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-hospital"></i>
+                <span>MFES</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="hospitals.html">Empanelled Hospitals</a></li>
+                <li><a href="appointment.html">Book Appointment</a></li>
+                <li><a href="hospital-lists.html" class="active">Hospital Lists</a></li>
+                <li><a href="index.html#schemes">Health Schemes</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+                <li id="loginMenuItem">
+                    <button class="login-btn-nav" onclick="openLoginModal()">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                </li>
+                <li id="userMenuItem" style="display: none;">
+                    <div class="user-info">
+                        <i class="fas fa-user"></i>
+                        <span id="userEmail"></span>
+                        <button class="logout-btn" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hospitals-header">
+        <div class="container">
+            <h1 class="page-title">Empanelled Hospital Lists</h1>
+            <p class="page-subtitle">Official government empanelled hospital lists available for viewing and download</p>
+        </div>
+    </section>
+
+    <section class="pdf-lists-section">
+        <div class="container">
+            <div class="pdf-lists-grid">
+                <div class="pdf-card">
+                    <div class="pdf-card-header">
+                        <div class="pdf-icon">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <div class="pdf-info">
+                            <h3>DDA Empanelled Hospitals</h3>
+                            <p class="pdf-description">Updated list of DDA empanelled hospitals (2022)</p>
+                            <p class="pdf-meta">
+                                <i class="fas fa-calendar"></i> Updated: 2022
+                                <span class="pdf-size"><i class="fas fa-file"></i> PDF Document</span>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="pdf-actions">
+                        <a href="DDA Empanneled Hospital updated 2022.xlsx.pdf" target="_blank" class="pdf-btn pdf-view-btn">
+                            <i class="fas fa-eye"></i> View PDF
+                        </a>
+                        <a href="DDA Empanneled Hospital updated 2022.xlsx.pdf" download class="pdf-btn pdf-download-btn">
+                            <i class="fas fa-download"></i> Download
+                        </a>
+                    </div>
+                </div>
+
+                <div class="pdf-card">
+                    <div class="pdf-card-header">
+                        <div class="pdf-icon">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <div class="pdf-info">
+                            <h3>OM Empanelled Hospitals</h3>
+                            <p class="pdf-description">Official list of OM empanelled hospitals</p>
+                            <p class="pdf-meta">
+                                <i class="fas fa-calendar"></i> Official Document
+                                <span class="pdf-size"><i class="fas fa-file"></i> PDF Document</span>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="pdf-actions">
+                        <a href="om_emp.pdf" target="_blank" class="pdf-btn pdf-view-btn">
+                            <i class="fas fa-eye"></i> View PDF
+                        </a>
+                        <a href="om_emp.pdf" download class="pdf-btn pdf-download-btn">
+                            <i class="fas fa-download"></i> Download
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pdf-info-box">
+                <div class="info-box-content">
+                    <i class="fas fa-info-circle"></i>
+                    <div class="info-text">
+                        <h4>About These Lists</h4>
+                        <p>These are official government empanelled hospital lists. You can view them directly in your browser or download them for offline reference. The lists are regularly updated by the respective government departments.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Contact Information</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <p>123 Healthcare Avenue, Medical District<br>New Delhi - 110001, India</p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <p>+91-11-2345-6789<br>+91-11-2345-6790</p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <p>info@mfes.gov.in<br>support@mfes.gov.in</p>
+                    </div>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="hospitals.html">Empanelled Hospitals</a></li>
+                        <li><a href="appointment.html">Book Appointment</a></li>
+                        <li><a href="hospital-lists.html">Hospital Lists</a></li>
+                        <li><a href="index.html#schemes">Health Schemes</a></li>
+                        <li><a href="index.html#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Patient Guidelines</a></li>
+                        <li><a href="#">Grievance Portal</a></li>
+                        <li><a href="#">Feedback</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Important Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Ministry of Health & Family Welfare</a></li>
+                        <li><a href="#">National Health Authority</a></li>
+                        <li><a href="#">PM-JAY Portal</a></li>
+                        <li><a href="#">CGHS Website</a></li>
+                        <li><a href="#">Health Insurance</a></li>
+                        <li><a href="#">Emergency Helpline</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 MFES - Medical Facilities Empanelment System. All rights reserved.</p>
+                <p class="disclaimer">Designed and developed for seamless healthcare services.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeLoginModal()">&times;</span>
+            <div class="login-container">
+                <div class="login-header">
+                    <i class="fas fa-user-circle"></i>
+                    <h2>Login</h2>
+                    <p>Please login to book appointments</p>
+                </div>
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="loginEmail">
+                            <i class="fas fa-envelope"></i> Email Address
+                        </label>
+                        <input type="email" id="loginEmail" name="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">
+                            <i class="fas fa-lock"></i> Password
+                        </label>
+                        <input type="password" id="loginPassword" name="password" placeholder="Enter your password" required>
+                    </div>
+                    <div id="loginError" class="error-message" style="display: none;"></div>
+                    <button type="submit" class="login-submit-btn">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                </form>
+                <div class="login-footer">
+                    <p>Demo Credentials:</p>
+                    <p><strong>Email:</strong> team8seproject@gmail.com</p>
+                    <p><strong>Password:</strong> saurabh@team8</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="auth.js"></script>
+</body>
+</html>
